@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 10% 98%;
+    --foreground: 220 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 10% 10%;
+    --primary: 220 80% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 10% 95%;
+    --secondary-foreground: 220 10% 10%;
+    --muted: 220 10% 95%;
+    --muted-foreground: 220 10% 50%;
+    --accent: 160 80% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 10% 90%;
+    --input: 220 10% 90%;
+    --ring: 220 80% 50%;
+    --radius: 10px;
+  }
+
+  .dark {
+    --background: 220 10% 10%;
+    --foreground: 220 10% 95%;
+    --card: 220 10% 15%;
+    --card-foreground: 220 10% 95%;
+    --popover: 220 10% 15%;
+    --popover-foreground: 220 10% 95%;
+    --primary: 220 80% 60%;
+    --primary-foreground: 220 10% 10%;
+    --secondary: 220 10% 20%;
+    --secondary-foreground: 220 10% 95%;
+    --muted: 220 10% 20%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 160 80% 55%;
+    --accent-foreground: 220 10% 10%;
+    --destructive: 0 80% 70%;
+    --destructive-foreground: 220 10% 10%;
+    --border: 220 10% 25%;
+    --input: 220 10% 25%;
+    --ring: 220 80% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Custom RightGuard components */
+  .app-shell {
+    @apply min-h-screen bg-background;
+  }
+  
+  .container-app {
+    @apply max-w-xl mx-auto px-5;
+  }
+  
+  .emergency-button {
+    @apply bg-danger text-white hover:bg-danger/90 shadow-lg;
+    @apply transform active:scale-95 transition-transform duration-150;
+  }
+  
+  .recording-indicator {
+    @apply animate-pulse bg-danger text-white;
+  }
+  
+  .location-indicator {
+    @apply text-xs text-muted-foreground;
+  }
+  
+  .rights-card {
+    @apply border-l-4 border-l-accent bg-accent/5 p-4 rounded-r-lg;
+  }
+  
+  .script-card {
+    @apply bg-muted/50 p-4 rounded-lg border border-border;
+  }
+  
+  .interaction-log {
+    @apply border-l-2 border-l-primary/30 pl-4 py-2;
+  }
+}
+
+@layer utilities {
+  /* Custom animations */
+  .animate-recording {
+    animation: recording 2s ease-in-out infinite;
+  }
+  
+  @keyframes recording {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  
+  .animate-emergency {
+    animation: emergency 1s ease-in-out infinite;
+  }
+  
+  @keyframes emergency {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  
+  /* Safe area handling for mobile */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .safe-area-left {
+    padding-left: env(safe-area-inset-left);
+  }
+  
+  .safe-area-right {
+    padding-right: env(safe-area-inset-right);
+  }
+  
+  /* Typography utilities */
+  .text-display {
+    @apply text-3xl font-bold;
+  }
+  
+  .text-heading {
+    @apply text-2xl font-semibold;
+  }
+  
+  .text-subheading {
+    @apply text-xl font-medium;
+  }
+  
+  .text-body-lg {
+    @apply text-base font-normal leading-7;
+  }
+  
+  .text-body-sm {
+    @apply text-sm font-normal leading-5;
+  }
+  
+  .text-caption {
+    @apply text-xs font-normal leading-4 text-neutral-500;
+  }
+}
+
+/* Base Mini App specific styles */
+@media (max-width: 480px) {
+  .container-app {
+    @apply px-4;
+  }
+  
+  .emergency-button {
+    @apply text-lg py-4;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: 220 10% 70%;
+    --accent: 160 100% 40%;
+    --primary: 220 100% 45%;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-recording,
+  .animate-emergency,
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
